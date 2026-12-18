@@ -85,17 +85,6 @@ ros1_mpu6050_driver/
    rostopic echo /imu
    rostopic hz /imu
    ```
-
-## Thay đổi & sửa lỗi so với bản ROS 2 gốc
-
-- Chuyển build system từ `ament_cmake` sang `catkin`, code từ `rclcpp` sang `roscpp`, file launch sang XML (`launch/mpu6050driver.launch`), và YAML sang định dạng ROS 1 (`params/mpu6050.yaml`).
-- Sửa lỗi đọc nhầm tham số `gyro_range` thay vì `frequency` khi tạo timer (gây lỗi chia cho 0 khi `gyro_range = 0`).
-- Sửa lỗi tràn bộ đệm thiếu null terminator ở `filename_` (`/dev/i2c-<bus_number>`) bằng cách dùng `std::string`.
-- Chuyển đơn vị `angular_velocity` khi publish lên `sensor_msgs/Imu` từ `deg/s` sang `rad/s` đúng chuẩn ROS (offset trong `params/mpu6050.yaml` vẫn tính theo `deg/s`).
-- Reset offset về `0.0` trước khi chạy `calibrate()` và kích hoạt áp dụng offset khi `calibrate: false`.
-- Thêm tham số `bus_number`, `frame_id`, kiểm tra giới hạn giá trị tham số và giá trị trả về khi đọc thanh ghi I2C.
-- Bổ sung `#include <array>`, `#include <cstdint>` và khởi tạo `linear_acceleration_covariance` / `angular_velocity_covariance` bằng `.assign(0.0)`.
-
 ## License
 
 MIT (theo license của repository gốc [hiwad-aziz/ros2_mpu6050_driver](https://github.com/hiwad-aziz/ros2_mpu6050_driver)).
