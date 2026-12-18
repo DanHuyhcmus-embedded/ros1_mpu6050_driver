@@ -1,0 +1,21 @@
+# I2C bus number (/dev/i2c-<bus_number>)
+bus_number: 1
+# TF frame id for IMU message header
+frame_id: "base_link"
+# Calibrate on startup (keep sensor flat with z-axis up and still)
+calibrate: true
+# Gyroscope range: 0 -> +-250 deg/s, 1 -> +-500 deg/s, 2 -> +-1000 deg/s, 3 -> +-2000 deg/s
+gyro_range: 0
+# Acceleration range: 0 -> +-2g, 1 -> +-4g, 2 -> +-8g, 3 -> +-16g
+accel_range: 0
+# Digital low pass filter bandwidth [0-6]: 0 -> 260Hz, 1 -> 184Hz, 2 -> 94Hz, 3 -> 44Hz, 4 -> 21Hz, 5 -> 10Hz, 6 -> 5Hz
+dlpf_bandwidth: 2
+# If "calibrate" is true, these values will be overridden by the calibration procedure
+gyro_x_offset: 0.0 # [deg/s]
+gyro_y_offset: 0.0 # [deg/s]
+gyro_z_offset: 0.0 # [deg/s]
+accel_x_offset: 0.0 # [m/s^2]
+accel_y_offset: 0.0 # [m/s^2]
+accel_z_offset: 0.0 # [m/s^2]
+# Publish frequency [Hz]
+frequency: 100.0

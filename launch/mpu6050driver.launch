@@ -1,0 +1,7 @@
+<launch>
+  <arg name="params_file" default="$(find mpu6050driver)/params/mpu6050.yaml" />
+
+  <node pkg="mpu6050driver" type="mpu6050driver" name="mpu6050driver_node" output="screen">
+    <rosparam command="load" file="$(arg params_file)" />
+  </node>
+</launch>
